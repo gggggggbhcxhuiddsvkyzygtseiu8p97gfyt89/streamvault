@@ -1,0 +1,92 @@
+.main {
+  min-height: 100vh;
+  padding: calc(var(--nav-h) + 40px) 48px 64px;
+}
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px;
+}
+.title {
+  font-family: var(--font-head);
+  font-size: 42px;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.sortSelect {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 9px 16px;
+  border-radius: var(--r-md);
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+.sortSelect:focus { border-color: var(--red); }
+
+/* Genre pills */
+.genres {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 20px;
+}
+.pill {
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  background: transparent;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--text2); color: var(--white); }
+.pill.pillActive {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.count {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px 14px;
+}
+.gridItem {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.loaded .gridItem {
+  animation: fadeUp 0.45s ease forwards;
+}
+
+/* Empty */
+.empty {
+  text-align: center;
+  padding: 80px 0;
+  color: var(--muted);
+}
+.empty span { font-size: 48px; display: block; margin-bottom: 16px; }
+.empty p    { font-size: 16px; }
+
+@media (max-width: 768px) {
+  .main  { padding: calc(var(--nav-h) + 24px) 20px 48px; }
+  .title { font-size: 28px; }
+  .grid  { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+}
